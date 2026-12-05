@@ -1,10 +1,32 @@
-import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
-import LogoutButton from "@/components/LogoutButton";
+"use client";
 
-export default async function ProtectedTasksLayout({ children }) {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import LogoutButton from "@/components/LogoutButton";
+import { getLocalSession } from "@/utils/localAuth";
+
+export default function ProtectedTasksLayout({ children }) {
+  const router = useRouter();
+  const [user, setUser] = useState(null);
+  const [checked, setChecked] = useState(false);
+
+  useEffect(() => {
+    const session = getLocalSession();
+    if (!session) {
+      router.replace("/login");
+      return;
+    }
+    setUser(session);
+    setChecked(true);
+  }, [router]);
+
+  if (!checked || !user) {
+    return (
+      <main className="app-shell section">
+        <div className="empty-state"><h2>Opening your workspace...</h2></div>
+      </main>
+    );
+  }
 
   return (
     <>
