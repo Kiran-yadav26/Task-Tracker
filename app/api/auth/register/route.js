@@ -22,18 +22,27 @@ export async function POST(request) {
 
     const db = await getDb();
     const users = db.collection("users");
+    await users.createIndex({ email: 1 }, { unique: true });
     const existing = await users.findOne({ email: cleanEmail });
     if (existing) {
       return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
     }
 
     const passwordHash = await hashPassword(password);
-    const result = await users.insertOne({
-      name: cleanName,
-      email: cleanEmail,
-      passwordHash,
-      createdAt: new Date(),
-    });
+    let result;
+    try {
+      result = await users.insertOne({
+        name: cleanName,
+        email: cleanEmail,
+        passwordHash,
+        createdAt: new Date(),
+      });
+    } catch (insertError) {
+      if (insertError.code === 11000) {
+        return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+      }
+      throw insertError;
+    }
 
     const response = NextResponse.json({
       user: { id: result.insertedId.toString(), name: cleanName, email: cleanEmail },
