@@ -15,22 +15,26 @@ export default function TaskForm({ initialTask, onSubmit, submitLabel = "Add Tas
   const [form, setForm] = useState(() =>
     initialTask ? { ...emptyForm, ...initialTask } : emptyForm,
   );
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (!form.title.trim()) return;
 
-    if (!form.title.trim()) {
-      return;
-    }
-
-    onSubmit(form);
-
-    if (!initialTask) {
-      setForm(emptyForm);
+    setSaving(true);
+    setError("");
+    try {
+      await onSubmit(form);
+      if (!initialTask) setForm(emptyForm);
+    } catch (submitError) {
+      setError(submitError.message || "Could not save this task. Please try again.");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -114,9 +118,10 @@ export default function TaskForm({ initialTask, onSubmit, submitLabel = "Add Tas
         </div>
       </div>
 
+      {error && <p className="auth-error" role="alert">{error}</p>}
       <div className="form-actions" style={{ marginTop: 16 }}>
-        <button className="button primary" type="submit">
-          {submitLabel}
+        <button className="button primary" type="submit" disabled={saving}>
+          {saving ? "Saving..." : submitLabel}
         </button>
       </div>
     </form>
