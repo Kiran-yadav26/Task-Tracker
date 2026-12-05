@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from "lucide-react";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -27,8 +29,17 @@ export default function LoginPage() {
       return;
     }
 
+    if (!/^\\d{8}$/.test(password)) {
+      setMessageType("error");
+      setMessage("Password must contain exactly 8 digits.");
+      return;
+    }
+
+    // Demo-only sign-in: this is a browser-side session, not secure authentication.
+    window.localStorage.setItem("task-tracker-demo-user", email.trim().toLowerCase());
     setMessageType("success");
-    setMessage("Login form validated! Connect an authentication service to enable real sign-in.");
+    setMessage("Login successful! Opening your tasks...");
+    router.push("/tasks");
   }
 
   return (
@@ -70,7 +81,7 @@ export default function LoginPage() {
             </div>
             <div className="login-input-wrap">
               <LockKeyhole size={18} />
-              <input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter 8-digit password" inputMode="numeric" maxLength={8} value={password} onChange={(event) => setPassword(event.target.value)} />
               <button type="button" className="password-toggle" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -82,7 +93,7 @@ export default function LoginPage() {
 
           <div className="login-divider"><span>NEW TO TASK TRACKER?</span></div>
           <p className="signup-note">You can start organising right away. <Link href="/tasks">Explore your tasks</Link></p>
-          <p className="demo-note">Demo interface · No account or password is stored.</p>
+          <p className="demo-note">Demo login · Any valid email and any 8-digit password works. No password is stored.</p>
         </div>
       </section>
       <p className="login-footer">© {new Date().getFullYear()} Task Tracker. Built for focused days.</p>
