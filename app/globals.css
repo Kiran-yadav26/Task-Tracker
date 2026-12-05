@@ -991,3 +991,69 @@ main.app-shell { animation: tt-page-enter var(--motion-slow) var(--motion-ease) 
   }
   .progress::after { display: none; }
 }
+
+
+/* Visible motion pass: target the actual Task Tracker component classes */
+@keyframes tt-visible-enter {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tt-visible-pop {
+  0% { opacity: 0; transform: scale(.88); }
+  70% { transform: scale(1.035); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes tt-visible-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes tt-visible-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31,122,99,0); }
+  50% { box-shadow: 0 0 0 5px rgba(31,122,99,.10); }
+}
+
+.app-shell > .hero,
+.app-shell > .section,
+.app-shell > section.hero {
+  animation: tt-visible-enter 650ms cubic-bezier(.2,.75,.25,1) both;
+}
+.hero-copy { animation: tt-visible-enter 700ms 80ms cubic-bezier(.2,.75,.25,1) both; }
+.dashboard-summary { animation: tt-visible-pop 700ms 160ms cubic-bezier(.2,.75,.25,1) both; }
+.navbar { animation: tt-visible-enter 450ms ease-out both; }
+.brand-mark { transition: transform 220ms ease, box-shadow 220ms ease; }
+.brand:hover .brand-mark { transform: rotate(-9deg) scale(1.1); box-shadow: 0 6px 18px rgba(31,122,99,.22); }
+.nav-link { transition: color 200ms ease, transform 200ms ease; }
+.nav-link:hover { transform: translateY(-2px); }
+.hero-actions .button, .task-actions .button, .backup-actions .button, .button {
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+.button:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(31,122,99,.15); filter: brightness(1.03); }
+.button:active { transform: translateY(0) scale(.97); }
+.task-grid > .task-card { animation: tt-visible-enter 560ms cubic-bezier(.2,.75,.25,1) both; }
+.task-grid > .task-card:nth-child(1) { animation-delay: 40ms; }
+.task-grid > .task-card:nth-child(2) { animation-delay: 100ms; }
+.task-grid > .task-card:nth-child(3) { animation-delay: 160ms; }
+.task-grid > .task-card:nth-child(4) { animation-delay: 220ms; }
+.task-grid > .task-card:nth-child(5) { animation-delay: 280ms; }
+.task-grid > .task-card:nth-child(6) { animation-delay: 340ms; }
+.task-card { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.task-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(35,45,39,.12); }
+.task-card h3 { transition: color 180ms ease; }
+.task-card:hover h3 { color: var(--accent-strong, #1f7a63); }
+.stats-grid .stat { animation: tt-visible-pop 520ms cubic-bezier(.2,.75,.25,1) both; }
+.stats-grid .stat:nth-child(2) { animation-delay: 80ms; }
+.stats-grid .stat:nth-child(3) { animation-delay: 160ms; }
+.progress > span { transition: width 850ms cubic-bezier(.2,.75,.25,1); }
+.segment, .shortcut, .pill, .icon-button { transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+.segment:hover, .shortcut:hover, .icon-button:hover { transform: translateY(-2px); }
+.input:focus, .textarea:focus, .select:focus { animation: tt-visible-pulse 1.1s ease-in-out infinite; }
+.empty-state { animation: tt-visible-pop 600ms cubic-bezier(.2,.75,.25,1) both; }
+.dialog { animation: tt-visible-pop 260ms cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .app-shell > .hero, .app-shell > .section, .hero-copy, .dashboard-summary,
+  .navbar, .task-grid > .task-card, .stats-grid .stat, .empty-state, .dialog {
+    animation: none !important;
+  }
+  .task-card, .button, .nav-link, .brand-mark, .segment, .shortcut, .icon-button,
+  .progress > span { transition: none !important; }
+}
