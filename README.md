@@ -85,3 +85,17 @@ utils/
 - Add toast notifications for saved changes
 - Add task labels and saved custom filters
 - Add keyboard shortcuts for fast task entry
+
+
+## Authentication and MongoDB setup
+
+The `feature/mongodb-auth` branch adds account registration, login, secure cookie sessions, and MongoDB-backed tasks. Each task is associated with its owner, and task API requests verify ownership on the server.
+
+1. Install dependencies and refresh the lockfile: `npm install`.
+2. Copy `.env.example` to `.env.local`.
+3. Add your MongoDB connection string as `MONGODB_URI`.
+4. Set `MONGODB_DB=task_tracker`.
+5. Generate a secret using `openssl rand -base64 32` and set it as `AUTH_SECRET`.
+6. Start the app using `npm run dev`.
+
+Read [AUTHENTICATION.md](./AUTHENTICATION.md) for the authentication flow, API routes, and security notes. Never commit `.env.local`.
