@@ -1,4 +1,6 @@
-@import "tailwindcss";\n\n:root {
+@import "tailwindcss";
+
+:root {
   --bg: #f6f3ed;
   --surface: #fffdf8;
   --surface-strong: #fff7e4;
