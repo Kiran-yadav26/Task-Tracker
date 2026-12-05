@@ -13,7 +13,7 @@ export async function POST(request) {
     if (!normalizedName || normalizedName.length > 60) {
       return NextResponse.json({ error: "Please enter your name (up to 60 characters)." }, { status: 400 });
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
     if (typeof password !== "string" || password.length < 8 || password.length > 72) {
