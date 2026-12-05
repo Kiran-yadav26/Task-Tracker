@@ -7,6 +7,7 @@ const links = [
   { href: "/", label: "Dashboard" },
   { href: "/tasks", label: "Tasks" },
   { href: "/about", label: "About" },
+  { href: "/login", label: "Login" },
 ];
 
 export default function Navbar() {
