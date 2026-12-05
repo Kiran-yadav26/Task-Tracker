@@ -1,87 +1,68 @@
 # Task Tracker
 
-## About
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://kiranyadav190526-create.github.io/Task-Tracker/)
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black?logo=next.js)
+![React](https://img.shields.io/badge/React-JavaScript-61DAFB?logo=react)
+![Storage](https://img.shields.io/badge/Persistence-localStorage-orange)
 
-Task Tracker is a Next.js application for creating, organizing, updating, and reviewing tasks. It began as a simple single-page tracker and has been upgraded into a routed app with dynamic task detail pages and browser persistence.
+A responsive task management web application built with **Next.js (App Router)** and **React**. Originally started as a single-page tracker, it has evolved into a multi-route application with a live dashboard, dynamic task detail pages, filtering, sorting, and automatic `localStorage` persistence.
 
-## Features
+**Live Demo:** [kiranyadav190526-create.github.io/Task-Tracker](https://kiranyadav190526-create.github.io/Task-Tracker/)
 
-- Dashboard with task statistics and priority queue
-- All tasks page with create, read, update, and delete operations
-- Dynamic task details route at `/tasks/[id]`
-- Edit task details including title, description, priority, status, category, and due date
-- Mark tasks as completed or pending
-- Delete confirmation before removing a task
-- Filters for all, pending, and completed tasks
-- Search by title, description, or category
-- Sort by newest, priority, or due date
-- localStorage persistence after refresh or browser reopen
-- Responsive UI for desktop and mobile screens
+---
+
+## Key Features
+
+- **Dashboard Overview:** View task statistics at a glance alongside a priority queue.
+- **Full CRUD Management:** Create, read, update, and delete tasks with a confirmation dialog before permanent removal.
+- **Dynamic Task Details (`/tasks/[id]`):** Inspect and edit individual task fields, including title, description, priority, status, category, and due date.
+- **Status Toggling:** Quickly switch tasks between **Pending** and **Completed** states.
+- **Search, Filter & Sort:**
+  - Filter tasks by **All**, **Pending**, or **Completed**.
+  - Search across task titles, descriptions, and categories.
+  - Sort by **Newest**, **Priority**, or **Due Date**.
+- **Browser Persistence:** Automatically saves task state to `localStorage` so data survives page reloads and browser restarts.
+- **Responsive Design:** Adapts cleanly across desktop and mobile viewports.
+
+---
 
 ## Tech Stack
 
-- Next.js App Router
-- React
-- JavaScript
-- CSS
-- Browser localStorage
+- **Framework:** Next.js (App Router)
+- **UI Library:** React (JavaScript)
+- **Styling:** CSS (`globals.css` & component styles)
+- **State & Persistence:** React Hooks (`useState`, `useEffect`) + Browser `localStorage`
 
-## Getting Started
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
-Build for production:
-
-```bash
-npm run build
-```
+---
 
 ## Project Structure
 
 ```text
-app/
-  about/page.js
-  page.js
-  tasks/page.js
-  tasks/[id]/page.js
-components/
-  ConfirmDialog.jsx
-  DashboardClient.jsx
-  Navbar.jsx
-  TaskCard.jsx
-  TaskDetailClient.jsx
-  TaskFilters.jsx
-  TaskForm.jsx
-  TaskList.jsx
-  TaskStats.jsx
-utils/
-  tasks.js
-```
-
-## What I Learned
-
-- How to split a React interface into reusable components
-- How to pass data and callbacks through props
-- How to use `useState`, `useEffect`, and derived state
-- How to render arrays with `map()` and update them immutably with `filter()` and `map()`
-- How to use `localStorage` with `JSON.stringify()` and `JSON.parse()`
-- How to build multiple routes and dynamic pages with the Next.js App Router
-
-## Future Improvements
-
-- Add drag-and-drop task ordering
-- Add toast notifications for saved changes
-- Add task labels and saved custom filters
-- Add keyboard shortcuts for fast task entry
+Task-Tracker/
+├── app/
+│   ├── about/page.js          # About page
+│   ├── page.js                # Main dashboard entry
+│   └── tasks/
+│       ├── page.js            # All tasks view
+│       └── [id]/page.js       # Dynamic task detail & edit view
+├── components/
+│   ├── ConfirmDialog.jsx      # Delete confirmation modal/dialog
+│   ├── DashboardClient.jsx    # Client dashboard state & priority queue
+│   ├── Navbar.jsx             # Navigation bar
+│   ├── TaskCard.jsx           # Individual task card
+│   ├── TaskDetailClient.jsx   # Client logic for single task view/edit
+│   ├── TaskFilters.jsx        # Search, filter, and sort controls
+│   ├── TaskForm.jsx           # Create / edit task form
+│   ├── TaskList.jsx           # Task collection renderer
+│   └── TaskStats.jsx          # Summary metrics display
+├── utils/
+│   └── tasks.js               # Task helpers & localStorage utilities
+├── FilterButtons.js
+├── Header.js
+├── TaskCard.js
+├── TaskForm.js
+├── TaskList.js
+├── TaskStats.js
+├── globals.css
+├── next.config.mjs
+└── package.json
