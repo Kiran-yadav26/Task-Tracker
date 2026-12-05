@@ -121,7 +121,9 @@ export function useTasks() {
     setTasks((current) => current.filter((task) => task.id !== id));
   };
 
-  return { tasks, stats, ready, addTask, updateTask, toggleTask, deleteTask };
+  const replaceTasks = (incomingTasks) => setTasks(incomingTasks);
+
+  return { tasks, stats, ready, addTask, updateTask, toggleTask, deleteTask, replaceTasks };
 }
 
 export function isOverdue(task) {
