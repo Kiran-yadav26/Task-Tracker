@@ -52,7 +52,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="login-form">
             <label htmlFor="login-email">Email address</label>
             <div className="login-input-wrap"><Mail size={18}/><input id="login-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e=>setEmail(e.target.value)} required/></div>
-            <div className="password-label-row"><label htmlFor="login-password">Password</label><Link className="forgot-link" href="/forgot-password">Forgot password?</Link></div>
+            <div className="password-label-row"><label htmlFor="login-password">Password</label><button type="button" className="forgot-link" onClick={()=>setError("Password reset is not configured yet. Please contact the site administrator.")}>Forgot password?</button></div>
             <div className="login-input-wrap"><LockKeyhole size={18}/><input id="login-password" type={showPassword?"text":"password"} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="password-toggle" aria-label={showPassword?"Hide password":"Show password"} onClick={()=>setShowPassword(v=>!v)}>{showPassword?<EyeOff size={18}/>:<Eye size={18}/>}</button></div>
             <label className="remember-row"><input type="checkbox" checked={rememberMe} onChange={e=>setRememberMe(e.target.checked)}/> <span>Remember me</span></label>
             {error && <p role="alert" className="login-message error">{error}</p>}
