@@ -27,29 +27,34 @@ export default function DashboardClient() {
     <main className="app-shell">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Next.js Assignment Project</p>
-          <h1>Plan the work. Finish the work.</h1>
+          <p className="eyebrow">Your personal workspace</p>
+          <h1>Make time for what matters.</h1>
           <p className="lead">
-            A single-page classroom task tracker upgraded into a routed,
-            production-style app with dynamic pages, CRUD operations, filters,
-            and browser persistence.
+            Keep your tasks in one simple place. Add what you need to do,
+            choose what matters most, and celebrate each task you finish.
           </p>
-
           <div className="hero-actions">
             <Link className="button primary" href="/tasks">
-              Open Tasks
+              + Create or manage tasks
             </Link>
             <Link className="button" href="/about">
-              About Project
+              How it works
             </Link>
           </div>
+          <p className="privacy-note">Your tasks are saved in this browser. No account needed.</p>
         </div>
 
-        <aside className="panel">
-          <h2>Today</h2>
+        <aside className="panel dashboard-summary">
+          <div className="summary-heading">
+            <div>
+              <p className="eyebrow">Your progress</p>
+              <h2>At a glance</h2>
+            </div>
+            <span className="summary-icon" aria-hidden="true">✓</span>
+          </div>
           <TaskStats stats={stats} />
-          <p className="muted" style={{ marginTop: 16 }}>
-            {ready ? `${stats.progress}% of your tasks are complete.` : "Loading tasks..."}
+          <p className="muted progress-caption">
+            {ready ? `${stats.progress}% complete — ${stats.pending} ${stats.pending === 1 ? "task" : "tasks"} left to go.` : "Loading your tasks..."}
           </p>
         </aside>
       </section>
@@ -57,19 +62,15 @@ export default function DashboardClient() {
       <section className="section">
         <div className="section-header">
           <div>
-            <p className="eyebrow">Focus Queue</p>
-            <h2>Priority tasks</h2>
+            <p className="eyebrow">A good place to start</p>
+            <h2>Your next priorities</h2>
+            <p className="muted section-hint">Your highest-priority unfinished tasks appear here.</p>
           </div>
           <Link className="button" href="/tasks">
-            Manage all
+            View all tasks <span aria-hidden="true">→</span>
           </Link>
         </div>
-
-        <TaskList
-          tasks={importantTasks}
-          onToggle={toggleTask}
-          onDelete={setTaskToDelete}
-        />
+        <TaskList tasks={importantTasks} onToggle={toggleTask} onDelete={setTaskToDelete} />
       </section>
 
       <ConfirmDialog
