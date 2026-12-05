@@ -9,7 +9,7 @@ export async function POST(request) {
     const { email, password, rememberMe } = await request.json();
     const normalizedEmail = String(email || "").trim().toLowerCase();
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail) || typeof password !== "string" || !password) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || typeof password !== "string" || !password) {
       return NextResponse.json({ error: "Enter a valid email address and password." }, { status: 400 });
     }
 
