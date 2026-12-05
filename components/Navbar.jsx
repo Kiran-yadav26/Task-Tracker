@@ -13,6 +13,9 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
 
+  // The login screen has its own focused layout and should not show app navigation.
+  if (pathname === "/login") return null;
+
   return (
     <header className="navbar">
       <div className="nav-inner">
@@ -22,7 +25,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          {links.map((link) => {
+          {links.filter((link) => link.href !== "/login").map((link) => {
             const active =
               link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 
